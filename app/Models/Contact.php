@@ -13,6 +13,7 @@ class Contact extends Model
     protected $fillable = [
         'name',
         'phone_number',
+        'user_id',
     ];
 
     public function user(): BelongsTo
