@@ -18,9 +18,10 @@ class ContactFactory extends Factory
      */
     public function definition(): array
     {
-        return [
+       return [
             'name' => fake()->name(),
             'phone_number' => fake()->numerify('3#########'),
+            'user_id' => User::factory(),
         ];
     }
 }

@@ -42,6 +42,9 @@
                                          <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                                             Hora de creación
                                         </th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                                            Acciones
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-gray-200 bg-white">
@@ -60,6 +63,21 @@
                                             </td>
                                             <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">
                                                 {{ $contact->created_at->format('H:i') }}
+                                            </td>
+                                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">
+                                                <div class="flex flex-wrap gap-2">
+                                                    <a href="{{ route('contacts.edit', $contact) }}" class="rounded-md bg-blue-600 px-3 py-1 text-sm font-medium text-white hover:bg-blue-700">
+                                                        Editar
+                                                    </a>
+
+                                                    <form method="POST" action="{{ route('contacts.destroy', $contact) }}" class="inline" onsubmit="return confirm('¿Eliminar este contacto?');">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="rounded-md bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-700">
+                                                            Eliminar
+                                                        </button>
+                                                    </form>
+                                                </div>
                                             </td>
                                         </tr>
                                     @endforeach

@@ -1,13 +1,27 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ $contact->name }}
             </h2>
 
-            <a href="{{ route('contacts.index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-900">
-                Volver
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('contacts.edit', $contact) }}" class="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    Editar
+                </a>
+
+                <form method="POST" action="{{ route('contacts.destroy', $contact) }}" onsubmit="return confirm('¿Eliminar este contacto?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700">
+                        Eliminar
+                    </button>
+                </form>
+
+                <a href="{{ route('contacts.index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-900">
+                    Volver
+                </a>
+            </div>
         </div>
     </x-slot>
 
